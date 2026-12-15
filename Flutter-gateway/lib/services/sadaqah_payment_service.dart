@@ -35,7 +35,7 @@ class SadaqahPaymentService {
             'transactionId': txRef,
           }),
         )
-        .timeout(const Duration(seconds: 20));
+        .timeout(const Duration(seconds: 60));
 
     if (response.statusCode == 201 || response.statusCode == 200) {
       return txRef;
@@ -70,7 +70,7 @@ class SadaqahPaymentService {
       amount: amount.toStringAsFixed(0),
       txRef: txRef,
       customer: customer,
-      paymentOptions: 'mobilemoneyuganda, card',
+      paymentOptions: 'card',
       customization: Customization(
         title: 'Sadaqah',
         description: causeTitle,
