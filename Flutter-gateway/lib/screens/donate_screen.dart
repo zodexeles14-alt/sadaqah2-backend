@@ -19,7 +19,7 @@ class _DonateScreenState extends State<DonateScreen> {
   final _paymentService = SadaqahPaymentService();
   bool _isLoading = false;
 
-  static const String _currency = 'UGX';
+  static const String _currency = 'NGN';
   static const int? _projectId = 1; // set to null for General Sadaqah
 
   @override
