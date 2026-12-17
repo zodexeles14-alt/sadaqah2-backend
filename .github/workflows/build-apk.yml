@@ -22,6 +22,18 @@ jobs:
       - name: Patch plugin proguard setting
         run: |
           grep -rl "proguard-android.txt" ~/.pub-cache --include=build.gradle --include=build.gradle.kts | xargs -r sed -i "s/proguard-android.txt/proguard-android-optimize.txt/g"
+      - name: Force plugins to compile against Android 35
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/compilesdk.gradle <<'EOF'
+          allprojects {
+            afterEvaluate { p ->
+              if (p.hasProperty('android')) {
+                p.android.compileSdk = 35
+              }
+            }
+          }
+          EOF
       - name: Build APK (retries once on network errors)
         run: |
           for i in 1 2; do
